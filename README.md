@@ -43,6 +43,21 @@ cc -shared -fPIC -O2 -I tree-sitter-obschanges/src tree-sitter-obschanges/src/pa
 
 If the parser is missing, the plugin shows one message and the buffer stays editable.
 
+## Highlighting
+
+The plugin ships `queries/obschanges/highlights.scm`. It uses standard captures only, so any
+colorscheme works. Plain text is not styled.
+
+| Node | Capture |
+|------|---------|
+| `separator`, the `-` in `header` | `@punctuation.delimiter` |
+| `dow`, `month`, `tz` | `@constant` |
+| `dom`, `time`, `year` | `@number` |
+| `name` (inside `author`) | `@function` |
+| `email` | `@comment.documentation` |
+| `bullet` | `@punctuation.special` |
+| `reference` | `@markup.link.label` |
+
 ## Tests
 
 ```sh

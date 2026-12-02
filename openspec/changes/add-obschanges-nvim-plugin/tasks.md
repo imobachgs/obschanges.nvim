@@ -13,10 +13,10 @@
 
 ## 2. Highlighting
 
-- [ ] 2.1 Write `queries/obschanges/highlights.scm` for every role in the highlight spec; verify
+- [x] 2.1 Write `queries/obschanges/highlights.scm` for every role in the highlight spec; verify
   with a test using `vim.treesitter.query` captures on a sample file for each role and that item
   prose has no capture.
-- [ ] 2.2 Document the highlight role mapping in README; verify it lists each role.
+- [x] 2.2 Document the highlight role mapping in README; verify it lists each role.
 
 ## 3. Reference links
 
