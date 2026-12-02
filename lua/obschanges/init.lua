@@ -1,0 +1,47 @@
+local M = {}
+
+M.language = 'obschanges'
+
+local reported = {}
+
+--- Report a message at most once per key.
+---@param key string
+---@param msg string
+---@param level? integer
+function M.notify_once(key, msg, level)
+  if reported[key] then
+    return
+  end
+  reported[key] = true
+  vim.notify(msg, level or vim.log.levels.WARN)
+end
+
+---@param lang string
+---@return boolean
+function M.has_parser(lang)
+  local ok, loaded = pcall(vim.treesitter.language.add, lang)
+  return ok and loaded ~= nil and loaded ~= false
+end
+
+--- Start tree-sitter on a buffer. Returns false (after one message) when the parser is missing.
+---@param buf integer
+---@param lang string
+---@return boolean
+function M.start_parser(buf, lang)
+  if not M.has_parser(lang) then
+    M.notify_once(
+      'missing-parser:' .. lang,
+      ("obschanges.nvim: the '%s' tree-sitter grammar is not installed. "
+        .. 'Install it with :TSInstall %s (nvim-treesitter) or see the README.'):format(lang, lang)
+    )
+    return false
+  end
+  return pcall(vim.treesitter.start, buf, lang)
+end
+
+---@param buf integer
+function M.attach(buf)
+  M.start_parser(buf, M.language)
+end
+
+return M

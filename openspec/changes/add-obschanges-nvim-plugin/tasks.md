@@ -2,13 +2,13 @@
 
 ## 1. Scaffolding and filetype
 
-- [ ] 1.1 Create `plugin/`, `ftplugin/`, `lua/obschanges/`, `queries/obschanges/`, `tests/` and a
+- [x] 1.1 Create `plugin/`, `ftplugin/`, `lua/obschanges/`, `queries/obschanges/`, `tests/` and a
   headless test runner (plenary or plain `nvim -l`); verify a trivial test runs with one command.
-- [ ] 1.2 Register `*.changes` → `obschanges` and start the parser in `ftplugin`, with a once-only
+- [x] 1.2 Register `*.changes` → `obschanges` and start the parser in `ftplugin`, with a once-only
   missing-grammar message and nvim-treesitter `User TSUpdate` registration; verify with a test that
   a `.changes` buffer has the filetype, an active `obschanges` parser, and that a missing parser
   yields one message and no error.
-- [ ] 1.3 Add README with install, parser setup and the "conforms to editor-behavior 1.0" statement;
+- [x] 1.3 Add README with install, parser setup and the "conforms to editor-behavior 1.0" statement;
   verify the README contains that line.
 
 ## 2. Highlighting
