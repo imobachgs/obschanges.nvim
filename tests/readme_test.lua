@@ -39,3 +39,15 @@ describe('README datetime section', function()
     eq('', vim.fn.maparg('<Plug>(obschanges-now)', 'n') == '' and 'missing' or '')
   end)
 end)
+
+describe('README navigation section', function()
+  it('lists the keys and commands', function()
+    local root = vim.fs.dirname(vim.fs.dirname(debug.getinfo(1, 'S').source:sub(2)))
+    local text = table.concat(vim.fn.readfile(root .. '/README.md'), '\n')
+    for _, item in ipairs({ ']]', '[[', ':ObschangesOutline', '<Plug>(obschanges-next-entry)',
+      '<Plug>(obschanges-prev-entry)', "require('obschanges').entries" }) do
+      eq(true, text:find(item, 1, true) ~= nil, item)
+    end
+    eq(2, vim.fn.exists(':ObschangesOutline'))
+  end)
+end)

@@ -20,20 +20,7 @@ function M.format(epoch)
   )
 end
 
----@param node TSNode
----@param type string
----@return TSNode?
-local function find_descendant(node, type)
-  for child in node:iter_children() do
-    if child:type() == type then
-      return child
-    end
-    local found = find_descendant(child, type)
-    if found then
-      return found
-    end
-  end
-end
+local entries = require('obschanges.entries')
 
 --- The `datetime` node of the entry that contains the position, or nil.
 ---@param buf integer
@@ -49,7 +36,7 @@ function M.datetime_at(buf, pos)
   while node and node:type() ~= 'change' do
     node = node:parent()
   end
-  return node and find_descendant(node, 'datetime') or nil
+  return node and entries.find(node, 'datetime') or nil
 end
 
 --- Set the datetime of the entry at the cursor to the current time.

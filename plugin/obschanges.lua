@@ -35,3 +35,15 @@ end, { desc = 'Set the datetime of the entry at the cursor to the current UTC ti
 vim.keymap.set('n', '<Plug>(obschanges-now)', function()
   require('obschanges.timestamp').update()
 end, { desc = 'Set the datetime of the entry at the cursor to the current UTC time' })
+
+vim.api.nvim_create_user_command('ObschangesOutline', function()
+  require('obschanges.entries').outline()
+end, { desc = 'List the entries of the changes file in the location list' })
+
+vim.keymap.set('n', '<Plug>(obschanges-next-entry)', function()
+  require('obschanges.entries').move(1, vim.v.count1)
+end, { desc = 'Next entry' })
+
+vim.keymap.set('n', '<Plug>(obschanges-prev-entry)', function()
+  require('obschanges.entries').move(-1, vim.v.count1)
+end, { desc = 'Previous entry' })

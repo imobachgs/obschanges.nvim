@@ -45,12 +45,12 @@
 
 ## 5. Navigation
 
-- [ ] 5.1 Implement `entries(buf)` returning `{label, lnum}` with `<datetime> — <author>` labels,
+- [x] 5.1 Implement `entries(buf)` returning `{label, lnum}` with `<datetime> — <author>` labels,
   and `:ObschangesOutline` filling the location list; verify the label vector and file order on a
   three-entry file.
-- [ ] 5.2 Implement next/previous entry motions (`]]`, `[[`, `<Plug>` targets) with boundary no-ops;
+- [x] 5.2 Implement next/previous entry motions (`]]`, `[[`, `<Plug>` targets) with boundary no-ops;
   verify tests for next, previous from mid-entry, previous from entry start and both boundaries.
-- [ ] 5.3 Document navigation in README; verify keys and commands are listed.
+- [x] 5.3 Document navigation in README; verify keys and commands are listed.
 
 ## 6. Integration
 

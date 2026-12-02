@@ -102,6 +102,18 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 ```
 
+## Navigation
+
+Each entry is a navigable unit.
+
+- `]]` and `[[` move to the start of the next and previous entry (counts work). They are
+  buffer-local. Bind `<Plug>(obschanges-next-entry)` and `<Plug>(obschanges-prev-entry)` for other
+  keys.
+- `:ObschangesOutline` lists the entries in the location list, in file order, each labelled
+  `<datetime> — <author name>` (for example `Wed Dec  2 07:06:28 UTC 2026 — Jane Doe`).
+- `require('obschanges').entries(buf)` returns the same entries as `{ label, lnum }` tables, to
+  feed a picker of your choice.
+
 ## Tests
 
 ```sh

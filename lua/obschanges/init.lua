@@ -43,7 +43,18 @@ end
 function M.attach(buf)
   if M.start_parser(buf, M.language) then
     require('obschanges.references').attach(buf)
+    local entries = require('obschanges.entries')
+    vim.keymap.set('n', ']]', function() entries.move(1, vim.v.count1) end,
+      { buffer = buf, desc = 'Next entry' })
+    vim.keymap.set('n', '[[', function() entries.move(-1, vim.v.count1) end,
+      { buffer = buf, desc = 'Previous entry' })
   end
+end
+
+--- Entries of a buffer in file order as `{ label, lnum }`, e.g. for a picker.
+---@param buf? integer
+function M.entries(buf)
+  return require('obschanges.entries').list(buf)
 end
 
 --- Configure the plugin. See `obschanges.config` for the options.
