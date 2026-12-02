@@ -26,3 +26,12 @@ end, { desc = 'Open the URL of the reference at the cursor' })
 vim.keymap.set('n', '<Plug>(obschanges-follow)', function()
   require('obschanges.references').follow()
 end, { desc = 'Open the URL of the reference at the cursor' })
+
+-- No key is bound to this command by default; bind it yourself, e.g. to <Plug>(obschanges-now).
+vim.api.nvim_create_user_command('ObschangesNow', function()
+  require('obschanges.timestamp').update()
+end, { desc = 'Set the datetime of the entry at the cursor to the current UTC time' })
+
+vim.keymap.set('n', '<Plug>(obschanges-now)', function()
+  require('obschanges.timestamp').update()
+end, { desc = 'Set the datetime of the entry at the cursor to the current UTC time' })

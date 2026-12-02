@@ -84,6 +84,24 @@ require('obschanges').setup({
 
 Set `references = false` to turn off the links (highlighting is not affected).
 
+## Updating the datetime
+
+`:ObschangesNow` replaces the datetime in the header of the entry at the cursor with the current
+time, in UTC and in the format of changes files (`Wed Dec  2 07:06:28 UTC 2026`). Nothing else in
+the entry changes, it is one undo step, and it reports an error when the cursor is not in an entry
+with a datetime.
+
+No key is bound to it by default. Bind it to whatever you like:
+
+```lua
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'obschanges',
+  callback = function(ev)
+    vim.keymap.set('n', '<localleader>d', '<Plug>(obschanges-now)', { buffer = ev.buf })
+  end,
+})
+```
+
 ## Tests
 
 ```sh

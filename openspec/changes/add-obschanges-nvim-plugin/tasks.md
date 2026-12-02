@@ -34,13 +34,13 @@
 
 ## 4. Datetime command
 
-- [ ] 4.1 Implement the pure formatter with locale-independent English names and an injectable
+- [x] 4.1 Implement the pure formatter with locale-independent English names and an injectable
   clock; verify the three §4 vectors, also under `LC_ALL=de_DE.UTF-8` and a non-UTC `TZ`.
-- [ ] 4.2 Implement `:ObschangesNow` with entry lookup, single `nvim_buf_set_text`, cursor
+- [x] 4.2 Implement `:ObschangesNow` with entry lookup, single `nvim_buf_set_text`, cursor
   preservation, error message outside an entry or without datetime, and no default mapping; verify
   the §4 example entry, multi-entry isolation, error with unchanged buffer, single `u` undo, and
   that no mapping to the command exists.
-- [ ] 4.3 Document the command and a `<Plug>` binding example; verify README snippet matches the
+- [x] 4.3 Document the command and a `<Plug>` binding example; verify README snippet matches the
   command name.
 
 ## 5. Navigation
