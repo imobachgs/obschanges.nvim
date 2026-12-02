@@ -15,11 +15,21 @@ specification, version 1.0. The Emacs counterpart is
 
 ## Installation
 
-With lazy.nvim:
+With the built-in plugin manager (`vim.pack`, Neovim 0.12 or later), in your `init.lua`:
 
 ```lua
-{ 'imobachgs/obschanges.nvim' }
+vim.pack.add({
+  'https://github.com/imobachgs/obschanges.nvim',
+  'https://github.com/nvim-treesitter/nvim-treesitter', -- optional, to install the parser
+})
+
+-- Optional; only needed to add or override reference prefixes.
+require('obschanges').setup({
+  references = { bnc = 'https://bugzilla.novell.com/show_bug.cgi?id={id}' },
+})
 ```
+
+On Neovim 0.10 and 0.11, use any plugin manager, or add the repository to your `packpath`.
 
 Files ending in `.changes` get the `obschanges` filetype automatically.
 
