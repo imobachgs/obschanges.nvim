@@ -19,8 +19,9 @@ end
 ---@param lang string
 ---@return boolean
 function M.has_parser(lang)
+  -- `language.add` returns nothing on success before Neovim 0.11, and nil/false on failure after.
   local ok, loaded = pcall(vim.treesitter.language.add, lang)
-  return ok and loaded ~= nil and loaded ~= false
+  return ok and loaded ~= false and (pcall(vim.treesitter.language.inspect, lang))
 end
 
 --- Start tree-sitter on a buffer. Returns false (after one message) when the parser is missing.
