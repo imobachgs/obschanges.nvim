@@ -58,6 +58,32 @@ colorscheme works. Plain text is not styled.
 | `bullet` | `@punctuation.special` |
 | `reference` | `@markup.link.label` |
 
+## Reference links
+
+References such as `bsc#12345` are links. These prefixes work out of the box: `bsc`, `boo`, `jsc`,
+`gh` (`gh#owner/repo#42`) and `CVE` (`CVE-2024-12345`). `bnc` and `fate` have no default.
+
+Press `gx` on a resolvable reference to open it in your browser, or run `:ObschangesFollow` (also
+available as `<Plug>(obschanges-follow)`). On anything else the command reports that there is no
+reference with a known URL at the cursor. References with an unknown prefix are highlighted but
+are not links.
+
+Add your own prefixes, or override a default, with `references`: a table from prefix (case
+sensitive) to a URL template (`{id}` is the text after `#`) or to a function that receives the whole
+reference text and returns a URL or nil. Errors in a function are reported once and the reference
+is not a link.
+
+```lua
+require('obschanges').setup({
+  references = {
+    bnc = 'https://bugzilla.novell.com/show_bug.cgi?id={id}',
+    abc = function(text) return 'https://tracker.example/' .. text:match('#(.*)') end,
+  },
+})
+```
+
+Set `references = false` to turn off the links (highlighting is not affected).
+
 ## Tests
 
 ```sh

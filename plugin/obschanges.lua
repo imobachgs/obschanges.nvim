@@ -18,3 +18,11 @@ vim.api.nvim_create_autocmd('User', {
     end
   end,
 })
+
+vim.api.nvim_create_user_command('ObschangesFollow', function()
+  require('obschanges.references').follow()
+end, { desc = 'Open the URL of the reference at the cursor' })
+
+vim.keymap.set('n', '<Plug>(obschanges-follow)', function()
+  require('obschanges.references').follow()
+end, { desc = 'Open the URL of the reference at the cursor' })

@@ -20,16 +20,16 @@
 
 ## 3. Reference links
 
-- [ ] 3.1 Implement `references.resolve` (defaults, `gh`/`CVE` rules, user templates/functions,
+- [x] 3.1 Implement `references.resolve` (defaults, `gh`/`CVE` rules, user templates/functions,
   pcall + once-only error report); verify with unit tests for every §3.5 vector, user override,
   unknown prefix, `bnc#1`, function returning nil and function raising.
-- [ ] 3.2 Add the reference scan with `url` extmarks, re-scan on text change and mapping change, and
+- [x] 3.2 Add the reference scan with `url` extmarks, re-scan on text change and mapping change, and
   the `references = false` switch; verify tests: resolvable ref has a url extmark, unresolved has
   none, editing `bsc#1`→`abc#1` removes it, disabling removes all.
-- [ ] 3.3 Add `:ObschangesFollow`, `<Plug>(obschanges-follow)` and the 0.10 `gx` fallback; verify
+- [x] 3.3 Add `:ObschangesFollow`, `<Plug>(obschanges-follow)` and the 0.10 `gx` fallback; verify
   tests with `vim.ui.open` stubbed: opens the URL on a resolvable ref, reports a message and opens
   nothing on `bnc#1` and plain text.
-- [ ] 3.4 Document `setup({ references = ... })` with template and function examples; verify
+- [x] 3.4 Document `setup({ references = ... })` with template and function examples; verify
   examples run in a test.
 
 ## 4. Datetime command

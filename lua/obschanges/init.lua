@@ -41,7 +41,16 @@ end
 
 ---@param buf integer
 function M.attach(buf)
-  M.start_parser(buf, M.language)
+  if M.start_parser(buf, M.language) then
+    require('obschanges.references').attach(buf)
+  end
+end
+
+--- Configure the plugin. See `obschanges.config` for the options.
+---@param opts? obschanges.Config
+function M.setup(opts)
+  require('obschanges.config').set(opts)
+  require('obschanges.references').refresh_all()
 end
 
 return M
