@@ -2,7 +2,7 @@ local SAMPLE = {
   '-------------------------------------------------------------------',
   'Wed Dec  2 07:06:28 UTC 2026 - Jane Doe <jane@example.com>',
   '',
-  '- Fix crash (bsc#12345, CVE-2024-1234, bnc#1)',
+  '- Fix crash (bsc#12345, CVE-2024-12345, bnc#1)',
   '  continuation words here',
   '',
 }
@@ -38,7 +38,7 @@ describe('highlights', function()
       ['<jane@example.com>'] = 'comment.documentation',
       ['- '] = 'punctuation.special',
       ['bsc#12345'] = 'markup.link.label',
-      ['CVE-2024-1234'] = 'markup.link.label',
+      ['CVE-2024-12345'] = 'markup.link.label',
       ['bnc#1'] = 'markup.link.label',
     }
     for text, cap in pairs(expected) do
@@ -56,6 +56,6 @@ describe('highlights', function()
       if c[3] == 4 then error('continuation line must have no captures, got ' .. c[2]) end
       if c[3] == 3 then styled[#styled + 1] = c[2] end
     end
-    eq({ '- ', 'bsc#12345', 'CVE-2024-1234', 'bnc#1' }, styled)
+    eq({ '- ', 'bsc#12345', 'CVE-2024-12345', 'bnc#1' }, styled)
   end)
 end)
